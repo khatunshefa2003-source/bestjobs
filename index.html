@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 USA Best Career Network - Dollar Rain Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #050a08; /* Deep dark background */
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* --- NEW: Falling Dollar Animation Container --- */
+        .dollar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Ensure clicks go through to the site */
+            z-index: -1; /* Send to back */
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #0a1f18 0%, #020403 100%);
+        }
+
+        /* Styles for individual falling dollar signs (applied via JS) */
+        .dollar-fall {
+            position: absolute;
+            top: -10%;
+            color: #10b981; /* Emerald color */
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- Theme Styling --- */
+        .hero-text-glow {
+            background: linear-gradient(45deg, #10b981, #fbbf24); 
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.4));
+        }
+
+        /* Enhanced Job Card Styles */
+        .job-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(15, 30, 25, 0.6); 
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(16, 185, 129, 0.1); /* Subtle border initially */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .job-card:hover {
+            transform: translateY(-10px) perspective(1000px) rotateX(5deg);
+            border-color: rgba(16, 185, 129, 0.6); /* Brighter border on hover */
+            box-shadow: 0 30px 60px rgba(16, 185, 129, 0.2);
+        }
+
+        /* --- UPDATED: Distinct Button Styles --- */
+        
+        /* Main Hero Button */
+        .hero-btn {
+            background: linear-gradient(to right, #10b981, #0d9488);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .hero-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(to right, #fbbf24, #d97706); /* Gold/Amber on hover */
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.7); /* Golden glow */
+            border-color: #fcd34d;
+            color: #fff;
+        }
+
+        /* Job Card Buttons - Sharper and clearer */
+        .job-btn {
+            background-color: #10b981;
+            color: white;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border: 3px solid #10b981; /* Solid border */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .job-btn:hover {
+            background-color: transparent; /* Transparent on hover */
+            color: #10b981; /* Text becomes emerald */
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.6); /* Strong emerald glow */
+        }
+
+
+        .stats-counter {
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            border: 2px solid rgba(16, 185, 129, 0.5);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dollar-container" id="dollar-rain"></div>
+
+    <section class="min-h-screen flex items-center justify-center relative px-4 py-20">
+        <div class="container mx-auto text-center relative z-10">
+            <div class="bg-black bg-opacity-30 p-8 rounded-3xl backdrop-filter backdrop-blur-sm inline-block">
+                <h1 class="text-7xl md:text-9xl font-black mb-6 tracking-tighter leading-none">
+                    <span class="hero-text-glow">USA BEST JOBS</span> <br> NETWORK
+                </h1>
+                <p class="text-2xl md:text-3xl font-light mb-10 text-gray-200">
+                    Premium Global Careers. <span class="text-amber-400 font-bold">Your Future Awaits.</span>
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <div class="stats-counter"><i class="fas fa-users mr-2"></i>15.4K Users</div>
+                    <div class="stats-counter"><i class="fas fa-briefcase mr-2"></i>9.2K Jobs</div>
+                    <div class="stats-counter"><i class="fas fa-chart-line mr-2"></i>High Pay</div>
+                </div>
+
+                <button class="hero-btn text-white px-12 py-6 rounded-full text-2xl font-black tracking-wider">
+                    BROWSE OPPORTUNITIES <i class="fas fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 bg-black bg-opacity-40 p-6 rounded-3xl backdrop-blur-md inline-block mx-auto w-full md:w-2/3">
+                <h2 class="text-5xl font-black text-white mb-4">INSTANT APPLY OFFERS</h2>
+                <p class="text-emerald-400 font-bold uppercase tracking-widest">Start Earning Today</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="job-card rounded-3xl p-8 text-center border-t-8 border-yellow-500">
+                    <div class="w-20 h-20 bg-blue-700 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-4xl shadow-lg">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2">Walmart Careers</h3>
+                    <p class="text-gray-300 mb-6 font-medium">Retail, Logistics & Management roles available nationwide.</p>
+                    <div class="text-4xl font-black text-emerald-400 mb-8">$17 - $26/hr</div>
+                    <a href="https://www.af9m8trk.com/8U211GHY/1CT127E5/?s1=joni" target="_blank" class="job-btn block w-full py-5 rounded-2xl text-xl">APPLY NOW</a>
+                </div>
+
+                <div class="job-card rounded-3xl p-8 text-center border-t-8 border-orange-500">
+                    <div class="w-20 h-20 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-4xl shadow-lg">
+                        <i class="fab fa-amazon"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2">Amazon DSP/WH</h3>
+                    <p class="text-gray-300 mb-6 font-medium">Warehouse associates and delivery partners needed immediately.</p>
+                    <div class="text-4xl font-black text-emerald-400 mb-8">$19 - $28/hr</div>
+                    <a href="https://www.af9m8trk.com/8U211GHY/EMP12D2Z/?s1=joni" target="_blank" class="job-btn block w-full py-5 rounded-2xl text-xl">APPLY NOW</a>
+                </div>
+
+                <div class="job-card rounded-3xl p-8 text-center border-t-8 border-red-600">
+                    <div class="w-20 h-20 bg-red-700 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-4xl shadow-lg">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2">Kelly Services</h3>
+                    <p class="text-gray-300 mb-6 font-medium">Staffing solutions for office, tech, and industrial sectors.</p>
+                    <div class="text-4xl font-black text-emerald-400 mb-8">$20 - $35/hr</div>
+                    <a href="https://www.af9m8trk.com/8U211GHY/TKR128DB/?s1=joni" target="_blank" class="job-btn block w-full py-5 rounded-2xl text-xl">APPLY NOW</a>
+                </div>
+
+                <div class="job-card rounded-3xl p-8 text-center border-t-8 border-emerald-800">
+                    <div class="w-20 h-20 bg-emerald-900 rounded-full flex items-center justify-center mx-auto mb-6 text-emerald-400 text-4xl shadow-lg">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2">UPS Logistics</h3>
+                    <p class="text-gray-300 mb-6 font-medium">Join the leader in global logistics and supply chain.</p>
+                    <div class="text-4xl font-black text-emerald-400 mb-8">$18 - $28/hr</div>
+                    <a href="https://www.af9m8trk.com/8U211GHY/UTD127EB/?s1=joni" class="job-btn block w-full py-5 rounded-2xl text-xl">APPLY NOW</a>
+                </div>
+
+                <div class="job-card rounded-3xl p-8 text-center border-t-8 border-teal-700">
+                    <div class="w-20 h-20 bg-teal-900 rounded-full flex items-center justify-center mx-auto mb-6 text-teal-400 text-4xl shadow-lg">
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2">Medical Staff</h3>
+                    <p class="text-gray-300 mb-6 font-medium">Healthcare professional roles in top hospitals.</p>
+                    <div class="text-4xl font-black text-emerald-400 mb-8">$30 - $55/hr</div>
+                    <a href="https://www.af9m8trk.com/8U211GHY/RNX127G7/?s1=joni" class="job-btn block w-full py-5 rounded-2xl text-xl">APPLY NOW</a>
+                </div>
+
+                <div class="job-card rounded-3xl p-8 text-center border-t-8 border-cyan-700">
+                    <div class="w-20 h-20 bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-6 text-cyan-400 text-4xl shadow-lg">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2">Airport Services</h3>
+                    <p class="text-gray-300 mb-6 font-medium">Ground crew, security, and aviation support.</p>
+                    <div class="text-4xl font-black text-emerald-400 mb-8">$22 - $32/hr</div>
+                    <a href="https://www.af9m8trk.com/8U211GHY/KC9128AS/?s1=joni" class="job-btn block w-full py-5 rounded-2xl text-xl">APPLY NOW</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-700 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-extrabold mb-6">
+                    <i class="fas fa-trophy mr-4 text-yellow-400"></i>
+                    WHY CHOOSE THE ELITE NETWORK?
+                </h2>
+                <p class="text-xl opacity-90">Experience the difference with our premium job placement service</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow">
+                        <i class="fas fa-bolt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-4">One-Click Apply</h3>
+                    <p class="opacity-75">Apply to multiple jobs with one click. No lengthy forms or waiting periods.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow" style="animation-delay: 0.5s">
+                        <i class="fas fa-shield-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-4">Recruiter Vetted</h3>
+                    <p class="opacity-75">All job listings are verified and from legitimate employers only.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow" style="animation-delay: 1s">
+                        <i class="fas fa-headset text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-4">Dedicated Support</h3>
+                    <p class="opacity-75">Get help anytime with our dedicated support team.</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-red-400 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow" style="animation-delay: 1.5s">
+                        <i class="fas fa-money-bill-wave text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-4">High-Pay Focus</h3>
+                    <p class="opacity-75">We prioritize jobs with top-tier compensation and benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-r from-pink-600 to-red-700 text-white text-center">
+        <div class="container mx-auto px-4">
+            <div class="animate-float">
+                <h2 class="text-6xl font-extrabold mb-6">
+                    🚨 Don't Miss Out! Start Your New Career Today.
+                </h2>
+                <p class="text-2xl mb-12 opacity-90">
+                    Your next big opportunity is just one click away.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button class="bg-gradient-to-r from-yellow-300 to-orange-400 text-gray-900 px-14 py-6 rounded-full text-2xl font-extrabold hover:scale-105 transition-all duration-300 neon-glow shadow-xl">
+                        <i class="fas fa-fire mr-3"></i>
+                        APPLY IN 60 SECONDS
+                    </button>
+                    
+                    <button class="bg-white bg-opacity-30 backdrop-blur-sm border border-white border-opacity-50 text-white px-14 py-6 rounded-full text-2xl font-bold hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-info-circle mr-3"></i>
+                        Explore Featured Roles
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex flex-wrap justify-center gap-6">
+                    <div class="bg-black bg-opacity-30 px-6 py-3 rounded-full font-bold">
+                        <i class="fas fa-clock mr-2 text-red-300"></i>
+                        24/7 Application System
+                    </div>
+                    <div class="bg-black bg-opacity-30 px-6 py-3 rounded-full font-bold">
+                        <i class="fas fa-lock mr-2 text-green-300"></i>
+                        Secure & Private Portal
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-950 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-8">
+                <h3 class="text-3xl font-extrabold mb-4 text-yellow-400">🌟 Elite Career Network</h3>
+                <p class="text-xl opacity-75">Your gateway to accelerated career success</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-lg font-extrabold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 opacity-75">
+                        <li><a href="#" class="hover:text-pink-400 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-extrabold mb-4">Support</h4>
+                    <ul class="space-y-2 opacity-75">
+                        <li><a href="#" class="hover:text-pink-400 transition">Help Center</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-pink-400 transition">Live Chat</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-extrabold mb-4">Connect</h4>
+                    <div class="flex justify-center space-x-4">
+                        <a href="#" class="text-3xl hover:text-pink-400 transition"><i class="fab fa-facebook-square"></i></a>
+                        <a href="#" class="text-3xl hover:text-pink-400 transition"><i class="fab fa-twitter-square"></i></a>
+                        <a href="#" class="text-3xl hover:text-pink-400 transition"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-3xl hover:text-pink-400 transition"><i class="fab fa-instagram-square"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <p class="opacity-75 text-sm">&copy; 2025 Elite Career Network. All rights reserved. Find your dream career today!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- NEW JS FOR DOLLAR RAIN ANIMATION ---
+        function createDollarRain() {
+            const container = document.getElementById('dollar-rain');
+            const dollarCount = 50; // Number of dollars falling simultaneously
+
+            for (let i = 0; i < dollarCount; i++) {
+                const dollar = document.createElement('div');
+                dollar.classList.add('dollar-fall');
+                // Use FontAwesome dollar sign icon
+                dollar.innerHTML = '<i class="fas fa-dollar-sign"></i>';
+
+                // Randomize horizontal position
+                dollar.style.left = Math.random() * 100 + 'vw';
+                
+                // Randomize falling speed (between 3s and 8s)
+                const duration = Math.random() * 5 + 3;
+                dollar.style.animationDuration = duration + 's';
+
+                // Randomize delay so they don't all start at once
+                dollar.style.animationDelay = Math.random() * 5 + 's';
+
+                // Randomize size for pseudo-3D effect
+                const size = Math.random() * 30 + 20; // 20px to 50px
+                dollar.style.fontSize = size + 'px';
+
+                // Randomize opacity slightly
+                dollar.style.opacity = Math.random() * 0.5 + 0.3;
+
+                container.appendChild(dollar);
+            }
+        }
+
+        // Initialize animations on load
+        document.addEventListener('DOMContentLoaded', () => {
+            createDollarRain();
+
+            // Existing Scroll Reveal Effect
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.job-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(50px)';
+                el.style.transition = 'all 0.8s ease-out';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
